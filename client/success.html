@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Success</title>
+<style>
+body {font-family: Arial; text-align:center; background:#f4f6f9;}
+.box {margin-top:150px;}
+button {padding:10px 20px; background:#27ae60; color:white; border:none;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>✅ Complaint Registered</h1>
+<p>Your complaint has been submitted successfully.</p>
+
+<h2>
+Complaint ID: <span id="cid">Loading...</span>
+</h2>
+
+<a href="/"><button>Go Home</button></a>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+document.getElementById("cid").innerText = id ? id : "N/A";
+</script>
+
+</body>
+</html>

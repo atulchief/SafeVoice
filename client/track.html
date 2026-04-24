@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Track Complaint</title>
+</head>
+<body>
+
+<h2>Search Complaint</h2>
+
+<input id="cid" placeholder="Enter Complaint ID">
+<button onclick="search()">Search</button>
+
+<pre id="result"></pre>
+
+<script>
+function search() {
+    let id = document.getElementById("cid").value;
+
+    fetch("/track/" + id)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText =
+        "Name: " + data.name + "\n" +
+        "Category: " + data.category + "\n" +
+        "Status: " + data.status + "\n" +
+        "Date: " + data.date;
+    })
+    .catch(() => {
+        document.getElementById("result").innerText = "Not found";
+    });
+}
+</script>
+
+</body>
+</html>
